@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letra de prueba · Amanecer en el valle</title>
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --card: #ffffff;
+    --text: #1f1f1f;
+    --muted: #6b6b6b;
+    --accent: #b5562b;
+    --border: #e6e1d8;
+  }
+  body.oscuro {
+    --bg: #15161a;
+    --card: #1e2026;
+    --text: #ececec;
+    --muted: #9a9a9a;
+    --accent: #e8915f;
+    --border: #2c2f37;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background .2s, color .2s;
+  }
+  header {
+    position: sticky; top: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex; gap: 8px; justify-content: flex-end;
+    font-family: system-ui, sans-serif;
+  }
+  button {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  main {
+    max-width: 640px;
+    margin: 24px auto;
+    padding: 28px 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  h1 { margin: 0 0 4px; font-size: 1.8em; }
+  .meta {
+    font-family: system-ui, sans-serif;
+    color: var(--muted);
+    font-size: 0.9em;
+    margin-bottom: 24px;
+  }
+  .meta span { margin-right: 14px; }
+  .meta b { color: var(--accent); }
+  .letra { font-size: var(--tam, 20px); line-height: 1.6; }
+  .seccion { margin-bottom: 1.4em; }
+  .etiqueta {
+    font-family: system-ui, sans-serif;
+    font-size: 0.65em;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--accent);
+    margin-bottom: .3em;
+  }
+  .coro { border-left: 3px solid var(--accent); padding-left: 14px; }
+  footer {
+    text-align: center;
+    font-family: system-ui, sans-serif;
+    color: var(--muted);
+    font-size: 0.8em;
+    margin: 20px 0 40px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <button onclick="cambiarTam(-2)" aria-label="Reducir letra">A−</button>
+  <button onclick="cambiarTam(2)" aria-label="Aumentar letra">A+</button>
+  <button onclick="document.body.classList.toggle('oscuro')">◐ Tema</button>
+</header>
+
+<main>
+  <h1>Amanecer en el valle</h1>
+  <div class="meta">
+    <span>Autor: <b>Ejemplo</b></span>
+    <span>Tono: <b>G</b></span>
+    <span>Tempo: <b>72 bpm</b></span>
+  </div>
+
+  <div class="letra" id="letra">
+    <div class="seccion">
+      <div class="etiqueta">Verso 1</div>
+      La luz despierta sobre el río,<br>
+      se abre paso entre el frío,<br>
+      y el camino que dejé atrás<br>
+      hoy me invita a caminar.
+    </div>
+
+    <div class="seccion coro">
+      <div class="etiqueta">Coro</div>
+      Amanece en el valle,<br>
+      canta el viento en la calle,<br>
+      cada paso es un comienzo,<br>
+      cada día, un nuevo verso.
+    </div>
+
+    <div class="seccion">
+      <div class="etiqueta">Verso 2</div>
+      Las montañas guardan calma,<br>
+      el silencio llena el alma,<br>
+      y en la orilla del lugar<br>
+      vuelvo a ver el sol brillar.
+    </div>
+
+    <div class="seccion coro">
+      <div class="etiqueta">Coro</div>
+      Amanece en el valle,<br>
+      canta el viento en la calle,<br>
+      cada paso es un comienzo,<br>
+      cada día, un nuevo verso.
+    </div>
+
+    <div class="seccion">
+      <div class="etiqueta">Final</div>
+      Cada día, un nuevo verso.
+    </div>
+  </div>
+</main>
+
+<footer>Archivo de prueba · Gestor de letras</footer>
+
+<script>
+  let tam = 20;
+  function cambiarTam(d) {
+    tam = Math.min(40, Math.max(14, tam + d));
+    document.getElementById('letra').style.setProperty('--tam', tam + 'px');
+  }
+</script>
+</body>
+</html>
